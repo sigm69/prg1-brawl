@@ -52,33 +52,62 @@ def Fighting_turn(player1_hp, weapon_min, weapon_max, weapon_block, fiende_armou
             print(f"\ndin stamina tog slut \ndin nuvarande stamina är {player1_stamina}")
             print(f"ditt liv{player1_hp}")
             print(f"fiendens liv {fiende_hp}")
-def power_pickup(player1_hp, weapon_min, weapon_max, weapon_block, player1_stamina, player1_staminadrain):
-    global Power_Up_List
+def power_pickup(player1_hp, weapon_min, weapon_max, weapon_block, player1_stamina):
+    Power_Up_List = [
+    {
+        "name": "hp",
+    },
+    {
+        "name": "weapon damage",
+    },
+    {
+        "name": "weapon block",
+    },
+    {
+        "name": "stamina",
+    },
+]
     power_up_chosen = None
-    print("Hp Up \n Weapon Damage up \n Weapon Block up \n Stamina Up \n Stamina Draon Down \n ")
+    multiply = 1
+    print("\n Hp \n Weapon Damage \n Weapon Block \n Stamina \n ")
+    player1_hp
+    weapon_min and weapon_max
+    weapon_block
+    player1_stamina
     while power_up_chosen == None:
         powerup = input("witch powerup will you choose ").lower()
         for power_up_pickup in Power_Up_List:
             if power_up_pickup["name"] == powerup:
                 power_up_chosen = power_up_pickup
+                multiply = multiply + 1
                 break
             else:
                 print ("power up not found")
-        
+    while True:
+        if power_up_chosen == "hp":
+            player1_hp = player1_hp * multiply
+            print (player1_hp)
+            break
+        elif power_up_chosen == "weapon damage":
+            weapon_max = weapon_max * multiply
+            weapon_min = weapon_min * multiply
+            print(weapon_min, weapon_max)
+            break
+        elif power_up_chosen == "weapon block":
+            weapon_block = weapon_block * multiply
+            print(weapon_block)
+            break
+        elif power_up_chosen == "stamina":
+            player1_stamina = player1_stamina * multiply
+            print(player1_stamina)
+            break
+
 
 # Startvärdena väljer du själv.
 
 running = True
 turn = True
-Power_Up_List = [
-    {
-    "name": "hp up",
-    "name": "weapon damage up",
-    "name": "weapon block up",
-    "name": "stamina up",
-    "name": "stamina drain down",
-    }
-]
+
 game_stats = {
     "player1": {
         "hp": 100,
@@ -219,5 +248,5 @@ input()
 print (game_stats["fiende1"])
 
 Fighting_turn(player1_hp, min, max, weapon_block, 25, 50, 5, player1_stamina, player1_stamina_drain)
-power_pickup(player1_hp, min, max, weapon_block, player1_stamina, player1_stamina_drain)
+power_pickup(player1_hp, min, max, weapon_block, player1_stamina,)
 
