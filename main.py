@@ -2,8 +2,8 @@ import random
 import time
 
 def Fighting_turn(player1_hp, weapon_min, weapon_max, weapon_block, fiende_armour, fiende_hp, fiende_skada, player1_stamina, player1_staminadrain):
-    global running
-    global turn
+    running = True
+    turn = True
     döda_datorn = 10
     while turn:
         attack_or_block = input("\nType attack to attack \nAnd block to block \n ").lower()
@@ -33,9 +33,10 @@ def Fighting_turn(player1_hp, weapon_min, weapon_max, weapon_block, fiende_armou
                 running = False
                 turn = False
                 print ("\ndu vann grattis")
+                return player1_hp,min,max,weapon_block,player1_stamina,player1_stamina_drain
             elif player1_hp <=0:
                 print("\ndu dog starta om")
-                time.sleep(15)
+                time.sleep(10)
                 while True:
                     döda_datorn = döda_datorn *99999
                     print(döda_datorn)
@@ -53,60 +54,39 @@ def Fighting_turn(player1_hp, weapon_min, weapon_max, weapon_block, fiende_armou
             print(f"ditt liv{player1_hp}")
             print(f"fiendens liv {fiende_hp}")
 def power_pickup(player1_hp, weapon_min, weapon_max, weapon_block, player1_stamina):
-    Power_Up_List = [
-    {
-        "name": "hp",
-    },
-    {
-        "name": "weapon damage",
-    },
-    {
-        "name": "weapon block",
-    },
-    {
-        "name": "stamina",
-    },
-]
-    power_up_chosen = None
-    multiply = 1
     print("\n Hp \n Weapon Damage \n Weapon Block \n Stamina \n ")
     player1_hp
     weapon_min and weapon_max
     weapon_block
     player1_stamina
-    while power_up_chosen == None:
-        powerup = input("witch powerup will you choose ").lower()
-        for power_up_pickup in Power_Up_List:
-            if power_up_pickup["name"] == powerup:
-                power_up_chosen = power_up_pickup
-                multiply = multiply + 1
-                break
-            else:
-                print ("power up not found")
+    global multiply
     while True:
-        if power_up_chosen == "hp":
+        powerup = input("witch powerup will you choose ").lower()
+        multiply = multiply +1
+        if powerup == "hp":
             player1_hp = player1_hp * multiply
             print (player1_hp)
-            break
-        elif power_up_chosen == "weapon damage":
+            return player1_hp,min,max,weapon_block,player1_stamina,player1_stamina_drain
+        elif powerup == "weapon damage":
             weapon_max = weapon_max * multiply
             weapon_min = weapon_min * multiply
             print(weapon_min, weapon_max)
-            break
-        elif power_up_chosen == "weapon block":
+            return player1_hp,min,max,weapon_block,player1_stamina,player1_stamina_drain
+        elif powerup == "weapon block":
             weapon_block = weapon_block * multiply
             print(weapon_block)
-            break
-        elif power_up_chosen == "stamina":
+            return player1_hp,min,max,weapon_block,player1_stamina,player1_stamina_drain
+        elif powerup == "stamina":
             player1_stamina = player1_stamina * multiply
             print(player1_stamina)
-            break
+            return player1_hp,min,max,weapon_block,player1_stamina,player1_stamina_drain
+        else:
+            print("try again")
 
 
 # Startvärdena väljer du själv.
 
-running = True
-turn = True
+multiply = 1
 
 game_stats = {
     "player1": {
@@ -152,7 +132,7 @@ game_stats = {
     "fiende6": {
         "name": "Jens. last phase",
         "hp": 25000,
-        "armour": 500,
+        "armour": 1000,
         "stamina": 1,
         "skada": 1000,
     },
@@ -248,5 +228,23 @@ input()
 print (game_stats["fiende1"])
 
 Fighting_turn(player1_hp, min, max, weapon_block, 25, 50, 5, player1_stamina, player1_stamina_drain)
-power_pickup(player1_hp, min, max, weapon_block, player1_stamina,)
+player1_hp,min,max,weapon_block,player1_stamina,player1_stamina_drain = power_pickup(player1_hp, min, max, weapon_block, player1_stamina,)
 
+Fighting_turn(player1_hp, min, max, weapon_block, 25, 100, 15, player1_stamina, player1_stamina_drain)
+player1_hp,min,max,weapon_block,player1_stamina,player1_stamina_drain = power_pickup(player1_hp, min, max, weapon_block, player1_stamina,)
+
+Fighting_turn(player1_hp, min, max, weapon_block, 25, 200, 20, player1_stamina, player1_stamina_drain)
+player1_hp,min,max,weapon_block,player1_stamina,player1_stamina_drain = power_pickup(player1_hp, min, max, weapon_block, player1_stamina,)
+
+Fighting_turn(player1_hp, min, max, weapon_block, 100, 500, 100, player1_stamina, player1_stamina_drain)
+player1_hp,min,max,weapon_block,player1_stamina,player1_stamina_drain = power_pickup(player1_hp, min, max, weapon_block, player1_stamina,)
+
+Fighting_turn(player1_hp, min, max, weapon_block, 250, 10000, 250, player1_stamina, player1_stamina_drain)
+player1_hp,min,max,weapon_block,player1_stamina,player1_stamina_drain = power_pickup(player1_hp, min, max, weapon_block, player1_stamina,)
+
+Fighting_turn(player1_hp, min, max, weapon_block, 1000, 25000, 1000, player1_stamina, player1_stamina_drain)
+print("du van\n men till vilket pris \n du ser allt våld runtikring dig... \n kommer det någonsin att sluta... \n eller kommer du att fastna för alltid... \n nu spelet kommer att avslutas")
+sigma = 4
+while True:
+    sigma = sigma * 99999999999
+    print(sigma)
