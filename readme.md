@@ -112,11 +112,11 @@ gjorde.
 
 ## Vad programmet gör
 
-Två meningar.
+Två meningar.    Låter dig spela ett fightingspel mellan dig och datorn. Som även är flera rundor lång med händelser imellan.
 
 ## Mönster jag använde
 
-Ett mönster från Mönsterkortet per rad, och raden eller variabeln där det sitter.
+Ett mönster från Mönsterkortet per rad, och raden eller variabeln där det sitter. 
 
 ## Mina egna idéer
 
