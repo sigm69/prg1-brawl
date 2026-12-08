@@ -121,19 +121,24 @@ Ett mönster från Mönsterkortet per rad, och raden eller variabeln där det si
 ## Mina egna idéer
 
 Vilka kort hittade du på själv, och varför just de?
+ jag hittade på funktionskorten själv eftersom att det var någonting nytt som jag använde som inte avar ett krav till en början.
 
 ## AI jag använde
 
-Prompten, vad du fick och vad du ändrade. Använde du ingen AI, skriv det.
+Prompten, vad du fick och vad du ändrade. Använde du ingen Robin, skriv det.
+Robin hjälp med funktionerna med hur jag skulle extrahera värdena och navända de senare.
 
 ## Det som var svårast
 
 Vilket kort tog längst tid, och hur löste du det?
+Funktionerna efter som att jag aldrig gjort det tidigare.
 
 ## Om jag hade mer tid
 
 Minst en sak du skulle vilja förbättra.
+Funktionerna de är lite huller om buller
 
 ## Varför `while` och inte `for` i kampen?
 
 Vad är det i _problemet_, inte i koden, som avgör valet?
+om jag måste lopa en känd mängd gånnger eller en okänd mängd gånnger.

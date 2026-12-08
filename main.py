@@ -16,7 +16,7 @@ def Fighting_turn(player1_hp, weapon_min, weapon_max, weapon_block, fiende_armou
                 Liv_kvar = fiende_skada
                 player1_hp = player1_hp-Liv_kvar
                 player1_stamina = player1_stamina - player1_staminadrain
-                print(f"\ndin skada {sigma}")
+                print(f"\n din skada {sigma}")
                 print(f"fiendens liv {fiende_hp}")
                 print(f"ditt liv {player1_hp}")
                 print(f"stamina kvar {player1_stamina}")
@@ -63,22 +63,22 @@ def power_pickup(player1_hp, weapon_min, weapon_max, weapon_block, player1_stami
     while True:
         powerup = input("witch powerup will you choose ").lower()
         multiply = multiply +1
-        if powerup == "hp":
+        if powerup == "hp" or powerup == "1":
             player1_hp = player1_hp * multiply
-            print (player1_hp)
+            print (f"Ditt liv {player1_hp}")
             return player1_hp,min,max,weapon_block,player1_stamina,player1_stamina_drain
-        elif powerup == "weapon damage":
+        elif powerup == "weapon damage" or powerup == "2":
             weapon_max = weapon_max * multiply
             weapon_min = weapon_min * multiply
-            print(weapon_min, weapon_max)
+            print(f"din skada {weapon_min, weapon_max}")
             return player1_hp,min,max,weapon_block,player1_stamina,player1_stamina_drain
-        elif powerup == "weapon block":
+        elif powerup == "weapon block" or powerup == "3":
             weapon_block = weapon_block * multiply
-            print(weapon_block)
+            print(f"din block {weapon_block}")
             return player1_hp,min,max,weapon_block,player1_stamina,player1_stamina_drain
-        elif powerup == "stamina":
+        elif powerup == "stamina" or powerup == "4":
             player1_stamina = player1_stamina * multiply
-            print(player1_stamina)
+            print(f"din stamina {player1_stamina}") 
             return player1_hp,min,max,weapon_block,player1_stamina,player1_stamina_drain
         else:
             print("try again")
@@ -179,12 +179,12 @@ print("-"*20)
 print (gamename)
 player_1 = input("player name...")
 
-print("""\nweapons\nrocketlauncher\nkatana\nlaser beam\nstick\nwater gun\n""")
+print("""\nweapons\nrocketlauncher 🦄\nkatana\nlaser beam\nstick\nwater gun\n""")
 
 chosen_weapon = None
 
 while chosen_weapon == None:
-    Choice = input ("type a weapon name").lower()
+    Choice = input ("type a weapon name ").lower()
     for weapon in weapons_list:
         if weapon["name"] == Choice:
             chosen_weapon = weapon
@@ -196,7 +196,7 @@ while chosen_weapon == None:
 if chosen_weapon:
     print(f"You chose: {chosen_weapon['name']}")
     min, max = chosen_weapon["damage"]
-    print(min, max)
+    print(f"minimum skada {min},maximal skada {max}")
     weapon_block = chosen_weapon["block"]
 else:
     print("Weapon not found!\n")
