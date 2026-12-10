@@ -180,7 +180,7 @@ print("-"*20)
 print (gamename)
 player_1 = input("player name...")
 
-print("""\nweapons\nrocketlauncher 🦄\nkatana 🙈\nlaser beam 👌\nstick \nwater gun\n""")
+print("""\nweapons\n\033[35mrocket launcher\033[0m 🦄\n\033[30mkatana\033[0m 🙈\n\033[31mlaser beam\033[0m 👌\n\033[34mstick\033[0m 🪾 \n\033[36mwater gun\033[0m 🔫\n""")
 
 chosen_weapon = None
 
@@ -202,7 +202,7 @@ if chosen_weapon:
 else:
     print("Weapon not found!\n")
 
-print("""\narmour\nHeavy armour\nLight armour\nmedium armour\n""")
+print("""\narmour\n\033[32mLight armour\033[0m\n\033[33mmedium armour\033[0m\n\033[31mHeavy armour\033[0m\n""")
 
 while True:
     armour = input(f"{player_1} choose armour...").lower()
