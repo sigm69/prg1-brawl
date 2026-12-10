@@ -1,5 +1,6 @@
 import random
 import time
+#import color
 
 def Fighting_turn(player1_hp, weapon_min, weapon_max, weapon_block, fiende_armour, fiende_hp, fiende_skada, player1_stamina, player1_staminadrain):
     running = True
@@ -16,10 +17,10 @@ def Fighting_turn(player1_hp, weapon_min, weapon_max, weapon_block, fiende_armou
                 Liv_kvar = fiende_skada
                 player1_hp = player1_hp-Liv_kvar
                 player1_stamina = player1_stamina - player1_staminadrain
-                print(f"\n din skada {sigma}")
-                print(f"fiendens liv {fiende_hp}")
-                print(f"ditt liv {player1_hp}")
-                print(f"stamina kvar {player1_stamina}")
+                print(f"\ndin skada \033[31m{sigma}\033[0m")
+                print(f"fiendens liv \033[34m{fiende_hp}\033[0m")
+                print(f"ditt liv \033[36m{player1_hp}\033[0m")
+                print(f"stamina kvar \033[32m{player1_stamina}\033[0m")
             elif attack_or_block == "block" or attack_or_block == "b":
                 Liv_kvar = fiende_skada/weapon_block
                 player1_hp = player1_hp-Liv_kvar
@@ -32,7 +33,7 @@ def Fighting_turn(player1_hp, weapon_min, weapon_max, weapon_block, fiende_armou
             if fiende_hp <= 0:
                 running = False
                 turn = False
-                print ("\ndu vann grattis")
+                print ("\n\033[33mdu vann grattis\033[0m")
                 return player1_hp,min,max,weapon_block,player1_stamina,player1_stamina_drain
             elif player1_hp <=0:
                 print("\ndu dog starta om")
@@ -54,7 +55,7 @@ def Fighting_turn(player1_hp, weapon_min, weapon_max, weapon_block, fiende_armou
             print(f"ditt liv{player1_hp}")
             print(f"fiendens liv {fiende_hp}")
 def power_pickup(player1_hp, weapon_min, weapon_max, weapon_block, player1_stamina):
-    print("\n Hp \n Weapon Damage \n Weapon Block \n Stamina \n ")
+    print("\n \033[31mHp\033[0m \n \033[34mWeapon Damage\033[0m \n \033[32mWeapon Block\033[0m \n \033[33mStamina\033[0m \n ")
     player1_hp
     weapon_min and weapon_max
     weapon_block
@@ -179,7 +180,7 @@ print("-"*20)
 print (gamename)
 player_1 = input("player name...")
 
-print("""\nweapons\nrocketlauncher 🦄\nkatana\nlaser beam\nstick\nwater gun\n""")
+print("""\nweapons\nrocketlauncher 🦄\nkatana 🙈\nlaser beam 👌\nstick \nwater gun\n""")
 
 chosen_weapon = None
 
@@ -205,17 +206,17 @@ print("""\narmour\nHeavy armour\nLight armour\nmedium armour\n""")
 
 while True:
     armour = input(f"{player_1} choose armour...").lower()
-    if armour == ("light armour") or armour == ("light"):
+    if armour == ("light armour") or armour == ("light") or armour ==("1"):
         player1_armour = 0
         player1_stamina_drain = 0
         print(f"{player_1} armour {player1_armour} stamina drain {player1_stamina_drain}")
         break
-    elif armour == ("medium armour") or armour == ("medium"):
+    elif armour == ("medium armour") or armour == ("medium") or armour == ("2"):
         player1_armour = 25
         player1_stamina_drain = 25
         print(f"{player_1} armour {player1_armour} stamina drain {player1_stamina_drain}")
         break
-    elif armour == ("heavy armour") or armour == ("heavy"):
+    elif armour == ("heavy armour") or armour == ("heavy") or armour == ("3"):
         player1_armour = 50
         player1_stamina_drain = 50
         print(f"{player_1} armour {player1_armour} stamina drain {player1_stamina_drain}")
@@ -225,26 +226,49 @@ while True:
 
 print("\nPress enter to start")
 input()
+print()
 print (game_stats["fiende1"])
+print (f"{player_1}\n , ditt hp är {player1_hp}\n , din armour är {player1_armour}\n , din stamina är {player1_stamina}\n , din stamina drain är {player1_stamina_drain}\n , din minimala skada är {min} \n , din maximala skada är {max}")
 
 Fighting_turn(player1_hp, min, max, weapon_block, 25, 50, 5, player1_stamina, player1_stamina_drain)
 player1_hp,min,max,weapon_block,player1_stamina,player1_stamina_drain = power_pickup(player1_hp, min, max, weapon_block, player1_stamina,)
 
+print()
+print (game_stats["fiende2"])
+print (f"{player_1}\n , ditt hp är {player1_hp}\n , din armour är {player1_armour}\n , din stamina är {player1_stamina}\n , din stamina drain är {player1_stamina_drain}\n ")
+
 Fighting_turn(player1_hp, min, max, weapon_block, 25, 100, 15, player1_stamina, player1_stamina_drain)
 player1_hp,min,max,weapon_block,player1_stamina,player1_stamina_drain = power_pickup(player1_hp, min, max, weapon_block, player1_stamina,)
+
+print()
+print (game_stats["fiende3"])
+print (f"{player_1}\n , ditt hp är {player1_hp}\n , din armour är {player1_armour}\n , din stamina är {player1_stamina}\n , din stamina drain är {player1_stamina_drain}\n ")
 
 Fighting_turn(player1_hp, min, max, weapon_block, 25, 200, 20, player1_stamina, player1_stamina_drain)
 player1_hp,min,max,weapon_block,player1_stamina,player1_stamina_drain = power_pickup(player1_hp, min, max, weapon_block, player1_stamina,)
 
+print()
+print (game_stats["fiende4"])
+print (f"{player_1}\n , ditt hp är {player1_hp}\n , din armour är {player1_armour}\n , din stamina är {player1_stamina}\n , din stamina drain är {player1_stamina_drain}\n ")
+
 Fighting_turn(player1_hp, min, max, weapon_block, 100, 500, 100, player1_stamina, player1_stamina_drain)
 player1_hp,min,max,weapon_block,player1_stamina,player1_stamina_drain = power_pickup(player1_hp, min, max, weapon_block, player1_stamina,)
+
+print()
+print (game_stats["fiende5"])
+print (f"{player_1}\n , ditt hp är {player1_hp}\n , din armour är {player1_armour}\n , din stamina är {player1_stamina}\n , din stamina drain är {player1_stamina_drain}\n ")
 
 Fighting_turn(player1_hp, min, max, weapon_block, 250, 10000, 250, player1_stamina, player1_stamina_drain)
 player1_hp,min,max,weapon_block,player1_stamina,player1_stamina_drain = power_pickup(player1_hp, min, max, weapon_block, player1_stamina,)
 
+print()
+print (game_stats["fiende6"])
+print (f"{player_1}\n , ditt hp är {player1_hp}\n , din armour är {player1_armour}\n , din stamina är {player1_stamina}\n , din stamina drain är {player1_stamina_drain}\n ")
+
 Fighting_turn(player1_hp, min, max, weapon_block, 1000, 25000, 1000, player1_stamina, player1_stamina_drain)
-print("du van\n men till vilket pris \n du ser allt våld runtikring dig... \n kommer det någonsin att sluta... \n eller kommer du att fastna för alltid... \n nu spelet kommer att avslutas")
+print("Du van\n Men till vilket pris \n Du ser allt våld runtikring dig... \n Kommer det någonsin att sluta... \n Eller kommer du att fastna för alltid... \n Farväl")
+time.sleep(20)
 sigma = 4
 while True:
-    sigma = sigma * 99999999999
+    sigma = sigma * 99999999999 
     print(sigma)
