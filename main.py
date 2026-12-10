@@ -40,7 +40,13 @@ def Fighting_turn(player1_hp, weapon_min, weapon_max, weapon_block, fiende_armou
                 time.sleep(10)
                 while True:
                     döda_datorn = döda_datorn *99999
-                    print(döda_datorn)
+                    sigma = random.randint(1,3)
+                    if sigma == 1:
+                        print(f"\033[91m{döda_datorn}")
+                    elif sigma == 2:
+                        print(f"\033[92m{döda_datorn}")
+                    else:
+                        print(f"\033[93m{döda_datorn}")
                     if döda_datorn == 1:
                         break
                 running = False
@@ -271,4 +277,4 @@ time.sleep(20)
 sigma = 4
 while True:
     sigma = sigma * 99999999999 
-    print(sigma)
+    print(f"\033[92m{sigma}")
