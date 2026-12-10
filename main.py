@@ -276,5 +276,11 @@ print("Du van\n Men till vilket pris \n Du ser allt våld runtikring dig... \n K
 time.sleep(20)
 sigma = 4
 while True:
-    sigma = sigma * 99999999999 
-    print(f"\033[92m{sigma}")
+    döda_datorn = döda_datorn *99999
+    sigma = random.randint(1,3)
+    if sigma == 1:
+        print(f"\033[91m{döda_datorn}")
+    elif sigma == 2:
+        print(f"\033[92m{döda_datorn}")
+    else:
+        print(f"\033[93m{döda_datorn}")
