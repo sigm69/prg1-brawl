@@ -40,13 +40,21 @@ def Fighting_turn(player1_hp, weapon_min, weapon_max, weapon_block, fiende_armou
                 time.sleep(10)
                 while True:
                     döda_datorn = döda_datorn *99999
-                    sigma = random.randint(1,3)
+                    sigma = random.randint(1,6)
                     if sigma == 1:
                         print(f"\033[91m{döda_datorn}")
                     elif sigma == 2:
                         print(f"\033[92m{döda_datorn}")
-                    else:
+                    elif sigma == 3:
                         print(f"\033[93m{döda_datorn}")
+                    elif sigma == 4:
+                        print(f"\033[94m{döda_datorn}")
+                    elif sigma == 5:
+                        print(f"\033[95m{döda_datorn}")
+                    elif sigma == 6:
+                        print(f"\033[96m{döda_datorn}")
+                    else:
+                        print(f"\033[97m{döda_datorn}")
                     if döda_datorn == 1:
                         break
                 running = False
@@ -270,17 +278,26 @@ player1_hp,min,max,weapon_block,player1_stamina,player1_stamina_drain = power_pi
 print()
 print (game_stats["fiende6"])
 print (f"{player_1}\n , ditt hp är {player1_hp}\n , din armour är {player1_armour}\n , din stamina är {player1_stamina}\n , din stamina drain är {player1_stamina_drain}\n ")
+print("du har potensial för mer\n")
 
 Fighting_turn(player1_hp, min, max, weapon_block, 1000, 25000, 1000, player1_stamina, player1_stamina_drain)
 print("Du van\n Men till vilket pris \n Du ser allt våld runtikring dig... \n Kommer det någonsin att sluta... \n Eller kommer du att fastna för alltid... \n Farväl")
-time.sleep(20)
+time.sleep(10)
 sigma = 4
 while True:
     döda_datorn = döda_datorn *99999
-    sigma = random.randint(1,3)
+    sigma = random.randint(1,6)
     if sigma == 1:
         print(f"\033[91m{döda_datorn}")
     elif sigma == 2:
         print(f"\033[92m{döda_datorn}")
-    else:
+    elif sigma == 3:
         print(f"\033[93m{döda_datorn}")
+    elif sigma == 4:
+        print(f"\033[94m{döda_datorn}")
+    elif sigma == 5:
+        print(f"\033[95m{döda_datorn}")
+    elif sigma == 6:
+        print(f"\033[96m{döda_datorn}")
+    else:
+        print(f"\033[97m{döda_datorn}")
