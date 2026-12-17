@@ -33,7 +33,29 @@ def Fighting_turn(player1_hp, weapon_min, weapon_max, weapon_block, fiende_armou
                 print(f"din stamina {player1_stamina}")
             else:
                 print("")
-            if fiende_hp <= 0:
+            if player1_hp <=0 and fiende_hp <= 0:
+                print (" Hur dog du och fienden bra jobbat\nstarta om")
+                time.sleep(10)
+                while True:
+                    döda_datorn = döda_datorn *99999
+                    sigma = random.randint(1,6)
+                    if sigma == 1:
+                        print(f"\033[91m{döda_datorn}")
+                    elif sigma == 2:
+                        print(f"\033[92m{döda_datorn}")
+                    elif sigma == 3:
+                        print(f"\033[93m{döda_datorn}")
+                    elif sigma == 4:
+                        print(f"\033[94m{döda_datorn}")
+                    elif sigma == 5:
+                        print(f"\033[95m{döda_datorn}")
+                    elif sigma == 6:
+                        print(f"\033[96m{döda_datorn}")
+                    else:
+                        print(f"\033[97m{döda_datorn}")
+                    if döda_datorn == 1:
+                        break
+            elif fiende_hp <= 0:
                 running = False
                 turn = False
                 print ("\n\033[33mdu vann grattis\033[0m")
@@ -62,28 +84,9 @@ def Fighting_turn(player1_hp, weapon_min, weapon_max, weapon_block, fiende_armou
                         break
                 running = False
                 turn = False
-            elif player1_hp <=0 and fiende_hp <= 0:
-                print (" Hur dog du och fienden bra jobbat\nstarta om")
-                time.sleep(10)
-                while True:
-                    döda_datorn = döda_datorn *99999
-                    sigma = random.randint(1,6)
-                    if sigma == 1:
-                        print(f"\033[91m{döda_datorn}")
-                    elif sigma == 2:
-                        print(f"\033[92m{döda_datorn}")
-                    elif sigma == 3:
-                        print(f"\033[93m{döda_datorn}")
-                    elif sigma == 4:
-                        print(f"\033[94m{döda_datorn}")
-                    elif sigma == 5:
-                        print(f"\033[95m{döda_datorn}")
-                    elif sigma == 6:
-                        print(f"\033[96m{döda_datorn}")
-                    else:
-                        print(f"\033[97m{döda_datorn}")
-                    if döda_datorn == 1:
-                        break
+ 
+                running = False
+                turn = False
             else:
                 running = True
                 turn = True
@@ -311,13 +314,22 @@ print("du har potensial för mer\n")
 
 print("Du van\n Men till vilket pris \n Du ser allt våld runtikring dig...")
 if player_1 == "sigm":
-    print("\n Nu du ska dö\n Du blir inkastad i en fight slåss")
+    print("\n Nu du ska dö\n Du blir inkastad i en fight slåss, eller starta om")
     print("\n fiende liv: 100000000000 \n fiende skada: 100000000000 \n fiende armour: 0")
-    Fighting_turn(player1_hp, min, max, weapon_block, 1, 100000000000, 100000000000, player1_stamina, player1_stamina_drain)
+    Fighting_turn(player1_hp, min, max, weapon_block, 1, 1, 1, player1_stamina, player1_stamina_drain)
+    print("""
+             \  O  /
+              \ | /
+               \|/
+                |
+               / \.
+              /   \. 
+~~~~~~~~~~~~~~~~~""")
     print("du lyckades \n bra jobbat")
+    
 else:
     print("\n Kommer det någonsin att sluta... \n Eller kommer du att fastna för alltid... \n Farväl")
-time.sleep(10)
+time.sleep(20)
 sigma = 4
 döda_datorn = 200
 while True:
