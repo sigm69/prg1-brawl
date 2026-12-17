@@ -12,7 +12,7 @@ def Fighting_turn(player1_hp, weapon_min, weapon_max, weapon_block, fiende_armou
         weapon_block = 10
         if player1_stamina >0:
             if attack_or_block == "attack" or attack_or_block == "a":
-                sigma = weapon_damage / fiende_armour
+                sigma = weapon_damage / (fiende_armour/10)
                 fiende_hp = fiende_hp-sigma
                 Liv_kvar = fiende_skada
                 player1_hp = player1_hp-Liv_kvar
