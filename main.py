@@ -96,9 +96,12 @@ def Fighting_turn(player1_armour, player1_hp, weapon_min, weapon_max, weapon_blo
         else:
             player1_stamina = player1_stamina + 50
             player1_hp = player1_hp-fiende_skada
+            print(" \n"*2)
+            print("-"*30)
             print(f"\ndin stamina tog slut \ndin nuvarande stamina är {player1_stamina}")
-            print(f"ditt liv{player1_hp}")
-            print(f"fiendens liv {fiende_hp}")
+            print(f"ditt liv \033[36m{player1_hp}\033[0m")
+            print(f"fiendens liv \033[34m{fiende_hp}\033[0m")
+            print("-"*30)
 def power_pickup(player1_hp, weapon_min, weapon_max, weapon_block, player1_stamina):
     print("\n \033[31mHp\033[0m \n \033[34mWeapon Damage\033[0m \n \033[32mWeapon Block\033[0m \n \033[33mStamina\033[0m \n ")
     player1_hp
