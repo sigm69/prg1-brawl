@@ -255,7 +255,7 @@ print("""\narmour\n\033[32mLight armour\033[0m\n\033[33mmedium armour\033[0m\n\0
 while True:
     armour = input(f"{player_1} choose armour...").lower()
     if armour == ("light armour") or armour == ("light") or armour ==("1"):
-        player1_armour = 0
+        player1_armour = 1
         player1_stamina_drain = 0
         print(f"{player_1} armour {player1_armour} stamina drain {player1_stamina_drain}")
         break
