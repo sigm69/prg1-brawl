@@ -31,7 +31,7 @@ def Fighting_turn(player1_armour, player1_hp, weapon_min, weapon_max, weapon_blo
                 print(" \n"*2)
                 print("-"*30)
                 print(f"ditt liv \033[36m{player1_hp}\033[0m")
-                print(f"fiendens liv \033[36m{player1_hp}\033[0m")
+                print(f"fiendens liv \033[36m{fiende_hp}033[0m")
                 print(f"din stamina \033[32m{player1_stamina}\033[0m")
                 print("-"*30)
             else:
